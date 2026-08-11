@@ -1,0 +1,424 @@
+<title>Preview loading — five premium options</title>
+<style>
+  :root{
+    --paper:#f8f7f4;--card:#fff;--ink:#16191c;--ink-soft:#5a636a;--ink-faint:#8c959b;
+    --rule:#e3e4e1;--accent:#0d7d8e;--ok:#1f7a52;--warn:#b8681f;
+    --ground:#060a10;--on:rgba(255,255,255,.94);--on-2:rgba(255,255,255,.56);
+    --on-3:rgba(255,255,255,.32);
+    --brand:#22d3ee;--brand-2:#06b6d4;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --paper:#0f1215;--card:#161b1f;--ink:#e9edec;--ink-soft:#9aa4a9;--ink-faint:#6e787d;
+    --rule:#252b2f;--accent:#4dd6e8;--ok:#4ade9f;--warn:#e0a066;}}
+  :root[data-theme="dark"]{--paper:#0f1215;--card:#161b1f;--ink:#e9edec;--ink-soft:#9aa4a9;
+    --ink-faint:#6e787d;--rule:#252b2f;--accent:#4dd6e8;--ok:#4ade9f;--warn:#e0a066;}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin:0 0 12px}
+  h1{font-family:var(--mono);font-weight:600;font-size:clamp(21px,3vw,29px);letter-spacing:-.015em;
+    margin:0 0 14px}
+  .lede{max-width:64ch;color:var(--ink-soft);margin:0}
+  .lede code{font-family:var(--mono);font-size:.87em;background:var(--card);border:1px solid var(--rule);
+    border-radius:4px;padding:1px 5px;color:var(--ink)}
+
+  .ctl{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 34px;padding-top:22px;border-top:1px solid var(--rule)}
+  button.b{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:7px;
+    padding:8px 14px;cursor:pointer}
+  button.b:hover{border-color:var(--accent);color:var(--accent)}
+  button.b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .opt{margin-bottom:34px}
+  .frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ground);
+    border:1px solid var(--rule);display:grid;place-items:center}
+  .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:12px}
+  .nm{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:600;color:var(--ink)}
+  .badge{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;
+    border-radius:999px;padding:3px 9px;border:1px solid currentColor}
+  .today{color:var(--ok)} .needs{color:var(--warn)}
+  .desc{flex:1 1 100%;margin:4px 0 0;font-size:13.5px;color:var(--ink-soft);max-width:70ch}
+
+  /* shared page furniture */
+  .mark{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;
+    letter-spacing:-.01em;color:var(--on)}
+  .mark i{width:17px;height:17px;border-radius:5px;
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);display:block}
+  .t1{font-size:17px;font-weight:600;color:var(--on);margin:0}
+  .t2{font-size:13px;color:var(--on-3);margin:6px 0 0}
+  .centre{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+  /* ── 1 · AURORA ─────────────────────────────────────────────────────── */
+  .aurora .glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .aurora .a{width:46%;aspect-ratio:1;left:-8%;top:-14%;
+    background:radial-gradient(closest-side,rgba(34,211,238,.30),transparent 70%);
+    animation:drift1 14s ease-in-out infinite}
+  .aurora .b{width:38%;aspect-ratio:1;right:-6%;bottom:-16%;
+    background:radial-gradient(closest-side,rgba(6,182,212,.26),transparent 70%);
+    animation:drift2 18s ease-in-out infinite}
+  .aurora .c{width:30%;aspect-ratio:1;left:38%;top:52%;
+    background:radial-gradient(closest-side,rgba(45,212,191,.16),transparent 70%);
+    animation:drift1 22s ease-in-out infinite reverse}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(9%,7%) scale(1.12)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-8%,-6%) scale(1.09)}}
+  .aurora .centre{position:relative;z-index:1}
+  .hair{margin-top:20px;width:130px;height:2px;border-radius:2px;background:rgba(255,255,255,.09);
+    overflow:hidden}
+  .hair i{display:block;height:100%;width:38%;border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--brand),transparent);
+    animation:slide 2.1s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+
+  /* ── 2 · CONIC RING ─────────────────────────────────────────────────── */
+  .ring .r{width:58px;height:58px;border-radius:50%;position:relative;
+    background:conic-gradient(from 0deg,transparent 0deg,rgba(34,211,238,.15) 120deg,var(--brand) 340deg,transparent 360deg);
+    animation:rot 1.15s linear infinite;
+    filter:drop-shadow(0 0 14px rgba(34,211,238,.4))}
+  .ring .r::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ground)}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .ring .centre{gap:0}
+  .ring .t1{margin-top:26px}
+
+  /* ── 3 · BREATHING MARK ─────────────────────────────────────────────── */
+  .breathe .m{position:relative;width:56px;height:56px;border-radius:16px;
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+    animation:breathe 2.6s ease-in-out infinite}
+  .breathe .m::before,.breathe .m::after{content:"";position:absolute;inset:0;border-radius:16px;
+    border:1px solid rgba(34,211,238,.5);animation:halo 2.6s ease-out infinite}
+  .breathe .m::after{animation-delay:1.3s}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes halo{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  .breathe .t1{margin-top:26px}
+
+  /* ── 4 · WORDMARK SHIMMER ───────────────────────────────────────────── */
+  .word .big{font-size:clamp(26px,4.6vw,42px);font-weight:700;letter-spacing:-.03em;
+    background:linear-gradient(100deg,rgba(255,255,255,.22) 30%,var(--brand) 48%,rgba(255,255,255,.22) 66%);
+    background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sweep 2.7s ease-in-out infinite}
+  @keyframes sweep{0%{background-position:180% 0}100%{background-position:-80% 0}}
+  .word .t2{margin-top:12px}
+
+  /* ── 5 · LIVE BUILD LOG ─────────────────────────────────────────────── */
+  .log .box{width:min(78%,520px)}
+  .log .top{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .log .el{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--on-3);
+    font-variant-numeric:tabular-nums}
+  .log .lines{font-family:var(--mono);font-size:11.5px;line-height:1.85;height:104px;overflow:hidden;
+    position:relative;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%,#000 100%);
+    mask-image:linear-gradient(180deg,transparent,#000 34%,#000 100%)}
+  .log .ln{color:var(--on-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .log .ln:last-child{color:var(--brand)}
+  .log .bar{margin-top:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+  .log .bar i{display:block;height:100%;width:34%;background:var(--brand);border-radius:2px;
+    animation:slide 1.9s ease-in-out infinite}
+
+  /* ── 6 · PORTAL RINGS ───────────────────────────────────────────────── */
+  .portal .p{position:relative;width:96px;height:96px}
+  .portal .p i{position:absolute;border-radius:50%;border:1.5px solid transparent;display:block}
+  .portal .p i:nth-child(1){inset:0;border-top-color:var(--brand);border-right-color:rgba(34,211,238,.25);
+    animation:rot 2.4s linear infinite;filter:drop-shadow(0 0 10px rgba(34,211,238,.45))}
+  .portal .p i:nth-child(2){inset:15px;border-bottom-color:var(--brand-2);
+    border-left-color:rgba(6,182,212,.2);animation:rot 1.7s linear infinite reverse}
+  .portal .p i:nth-child(3){inset:30px;border-top-color:rgba(45,212,191,.8);
+    animation:rot 1.1s linear infinite}
+  .portal .p i:nth-child(4){inset:42px;background:radial-gradient(circle,rgba(34,211,238,.55),transparent 70%);
+    border:none;animation:core 2.4s ease-in-out infinite}
+  @keyframes core{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+  .portal .t1{margin-top:28px}
+
+  /* ── 7 · LIQUID MORPH ───────────────────────────────────────────────── */
+  .liquid .bl{width:78px;height:78px;
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 55%,#2dd4bf 100%);
+    filter:drop-shadow(0 0 26px rgba(34,211,238,.35));
+    border-radius:62% 38% 44% 56%/49% 42% 58% 51%;
+    animation:morph 7s ease-in-out infinite,spinslow 14s linear infinite}
+  @keyframes morph{
+    0%,100%{border-radius:62% 38% 44% 56%/49% 42% 58% 51%}
+    33%{border-radius:38% 62% 63% 37%/41% 58% 42% 59%}
+    66%{border-radius:56% 44% 35% 65%/62% 39% 61% 38%}}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  .liquid .t1{margin-top:28px}
+
+  /* ── 8 · COMET ORBIT ────────────────────────────────────────────────── */
+  .comet .o{position:relative;width:88px;height:88px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.06)}
+  .comet .o::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0deg,transparent 250deg,rgba(34,211,238,.12) 300deg,var(--brand) 358deg,transparent 360deg);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));
+    animation:rot 1.9s cubic-bezier(.55,.15,.45,.85) infinite}
+  .comet .o::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+    background:var(--brand);top:-3.5px;left:50%;margin-left:-3.5px;
+    box-shadow:0 0 12px 3px rgba(34,211,238,.65);
+    transform-origin:3.5px 47.5px;animation:rot 1.9s cubic-bezier(.55,.15,.45,.85) infinite}
+  .comet .t1{margin-top:28px}
+
+  /* ── 9 · GRAIN MESH ─────────────────────────────────────────────────── */
+  .grain .mesh{position:absolute;inset:0;
+    background:
+      radial-gradient(50% 60% at 22% 28%,rgba(34,211,238,.34),transparent 70%),
+      radial-gradient(46% 56% at 78% 72%,rgba(6,182,212,.30),transparent 70%),
+      radial-gradient(40% 50% at 62% 20%,rgba(45,212,191,.18),transparent 70%);
+    animation:mesh 12s ease-in-out infinite}
+  @keyframes mesh{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.14) translate(-2%,2%)}}
+  .grain .noise{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .grain .centre{position:relative;z-index:2}
+
+  /* ── 10 · GLASS CARD ────────────────────────────────────────────────── */
+  .glass .orb{position:absolute;border-radius:50%;filter:blur(58px)}
+  .glass .o1{width:40%;aspect-ratio:1;left:4%;top:-10%;
+    background:radial-gradient(closest-side,rgba(34,211,238,.42),transparent 70%);
+    animation:drift1 11s ease-in-out infinite}
+  .glass .o2{width:34%;aspect-ratio:1;right:6%;bottom:-8%;
+    background:radial-gradient(closest-side,rgba(6,182,212,.38),transparent 70%);
+    animation:drift2 15s ease-in-out infinite}
+  .glass .g{position:relative;z-index:2;width:min(78%,360px);border-radius:20px;padding:30px 34px;
+    border:1px solid rgba(255,255,255,.1);background:rgba(10,14,20,.5);
+    backdrop-filter:blur(28px) saturate(1.25);-webkit-backdrop-filter:blur(28px) saturate(1.25);
+    box-shadow:0 24px 70px -28px rgba(34,211,238,.4);text-align:center}
+  .glass .dots{display:inline-flex;gap:6px;margin-bottom:16px}
+  .glass .dots i{width:7px;height:7px;border-radius:50%;background:var(--brand);
+    animation:bob 1.3s ease-in-out infinite}
+  .glass .dots i:nth-child(2){animation-delay:.16s}
+  .glass .dots i:nth-child(3){animation-delay:.32s}
+  @keyframes bob{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+
+  @media(prefers-reduced-motion:reduce){
+    .aurora .glow,.ring .r,.breathe .m,.breathe .m::before,.breathe .m::after,
+    .word .big,.hair i,.log .bar i,
+    .portal .p i,.liquid .bl,.comet .o::before,.comet .o::after,
+    .grain .mesh,.glass .orb,.glass .dots i{animation:none!important}
+    .word .big{background-position:50% 0}
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Preview loading page · dev_worker.py</p>
+  <h1>Ten options, all on brand</h1>
+  <p class="lede">
+    Today’s page uses <code>#2563EB</code> — a blue that appears nowhere else in the product. The
+    canonical brand is cyan, <code>#22d3ee → #06b6d4</code> from <code>shared/lib/brand.ts</code>.
+    Every option below is built on that. <strong>Works today</strong> means it survives the page’s
+    3-second meta-refresh; <strong>needs status</strong> means it must accumulate state, so the
+    refresh has to become a fetch poll first.
+  </p>
+
+  <div class="ctl">
+    <button class="b" id="replay" type="button">Replay all</button>
+    <button class="b" id="theme" type="button">Flip page theme</button>
+  </div>
+
+  <!-- 1 -->
+  <div class="opt">
+    <div class="frame aurora">
+      <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+      <div class="centre">
+        <span class="mark"><i></i>Onenexium</span>
+        <p class="t1" style="margin-top:22px">Starting your preview</p>
+        <p class="t2">This usually takes under a minute.</p>
+        <div class="hair"><i></i></div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">1 · Aurora</span><span class="badge today">works today</span>
+      <p class="desc">Ambient cyan light drifting behind quiet type. The most premium of the five and
+        the calmest to sit in front of — nothing spins, so nothing feels stuck. Slow drift means the
+        3-second reload is almost invisible.</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="opt">
+    <div class="frame ring">
+      <div class="centre">
+        <div class="r"></div>
+        <p class="t1">Starting your preview</p>
+        <p class="t2">The dev server is warming up.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">2 · Conic ring</span><span class="badge today">works today</span>
+      <p class="desc">The closest to what’s there now, done properly — a tapered conic gradient with
+        a soft glow instead of a flat border spinner. Lowest-risk change: same shape, same meaning,
+        just brand-correct and better made.</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="opt">
+    <div class="frame breathe">
+      <div class="centre">
+        <div class="m"></div>
+        <p class="t1">Starting your preview</p>
+        <p class="t2">This usually takes under a minute.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">3 · Breathing mark</span><span class="badge today">works today</span>
+      <p class="desc">The brand mark pulsing with halos expanding out of it. Puts the product front
+        and centre while a customer stares at a blank tab — the strongest branding of the three that
+        ship today.</p>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="opt">
+    <div class="frame word">
+      <div class="centre">
+        <p class="big">Onenexium</p>
+        <p class="t2">Starting your preview — the dev server is warming up.</p>
+        <div class="hair"><i></i></div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">4 · Wordmark sweep</span><span class="badge today">works today</span>
+      <p class="desc">Light passes across the wordmark. Confident and quiet, no spinner at all. Works
+        best if the wordmark is genuinely the brand — swap in the real lockup rather than type.</p>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="opt">
+    <div class="frame log">
+      <div class="box">
+        <div class="top"><span class="mark"><i></i>Onenexium</span>
+          <span class="el" id="el">0s</span></div>
+        <div class="lines" id="lines"></div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">5 · Live build log</span><span class="badge needs">needs status</span>
+      <p class="desc">The real thing: the worker already keeps <code>output_buffer</code>, a ring
+        buffer of the dev server’s actual stdout. Showing it is the strongest option by the research
+        — visible effort makes people value the result more — and nothing is invented. Requires the
+        unauthenticated <code>/__status</code> endpoint, and the output must be filtered so no paths
+        leak on a public preview host.</p>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="opt">
+    <div class="frame portal">
+      <div class="centre">
+        <div class="p"><i></i><i></i><i></i><i></i></div>
+        <p class="t1">Starting your preview</p>
+        <p class="t2">This usually takes under a minute.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">6 · Portal rings</span><span class="badge today">works today</span>
+      <p class="desc">Three rings at different speeds and directions around a pulsing core. The most
+        cinematic of the set and the most “something powerful is running” — but it is still a spinner
+        underneath, so at ninety seconds it will feel as stuck as any other.</p>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="opt">
+    <div class="frame liquid">
+      <div class="centre">
+        <div class="bl"></div>
+        <p class="t1">Starting your preview</p>
+        <p class="t2">The dev server is warming up.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">7 · Liquid morph</span><span class="badge today">works today</span>
+      <p class="desc">A gradient blob slowly changing shape — organic, never repeating the same
+        silhouette twice. Because the cycle is seven seconds, it reads as unhurried rather than
+        “waiting”, and it is the least spinner-like way to say the system is alive.</p>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="opt">
+    <div class="frame comet">
+      <div class="centre">
+        <div class="o"></div>
+        <p class="t1">Starting your preview</p>
+        <p class="t2">This usually takes under a minute.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">8 · Comet orbit</span><span class="badge today">works today</span>
+      <p class="desc">A single lit point with a fading tail, easing so it accelerates and slows each
+        lap. The most restrained option here — closest in spirit to a spinner but with enough craft
+        that it reads as designed rather than default.</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="opt">
+    <div class="frame grain">
+      <div class="mesh"></div><div class="noise"></div>
+      <div class="centre">
+        <span class="mark"><i></i>Onenexium</span>
+        <p class="t1" style="margin-top:22px">Starting your preview</p>
+        <p class="t2">This usually takes under a minute.</p>
+        <div class="hair"><i></i></div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">9 · Grain mesh</span><span class="badge today">works today</span>
+      <p class="desc">Aurora with film grain over it. The noise is what separates a gradient that
+        looks cheap from one that looks printed — it hides banding on large soft fills and is the
+        single most reliable trick for making flat colour feel expensive.</p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="opt">
+    <div class="frame glass">
+      <div class="orb o1"></div><div class="orb o2"></div>
+      <div class="g">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <p class="t1">Starting your preview</p>
+        <p class="t2">The dev server is warming up.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="nm">10 · Glass card</span><span class="badge today">works today</span>
+      <p class="desc">A frosted panel floating over drifting colour. Worth special consideration:
+        this is the same language as the platform’s other loading screen
+        (<code>dev-loading-html.ts</code>), so picking it would make the two screens finally look
+        like one product instead of two.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const LINES=["○ Compiling / ...","✓ Compiled / in 1.4s","○ Compiling /dashboard ...",
+    "✓ Compiled /dashboard in 892ms","○ Compiling /api/employees ...",
+    "✓ Compiled /api/employees in 410ms","✓ Ready in 18.2s"];
+  const box=document.getElementById("lines"),elx=document.getElementById("el");
+  let li=0,t0=Date.now(),lt=null,ct=null;
+  function log(){
+    clearInterval(lt);clearInterval(ct);box.innerHTML="";li=0;t0=Date.now();
+    ct=setInterval(()=>{elx.textContent=Math.floor((Date.now()-t0)/1000)+"s"},250);
+    lt=setInterval(()=>{
+      if(li>=LINES.length){clearInterval(lt);setTimeout(log,2200);return}
+      const d=document.createElement("div");d.className="ln";d.textContent=LINES[li++];
+      box.appendChild(d);
+      while(box.children.length>5)box.removeChild(box.firstChild);
+    },1400);
+  }
+  document.getElementById("replay").addEventListener("click",()=>{
+    document.querySelectorAll(".frame").forEach(f=>f.replaceWith(f.cloneNode(true)));
+    log();
+  });
+  document.getElementById("theme").addEventListener("click",()=>{
+    const r=document.documentElement;
+    const d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+    r.setAttribute("data-theme",d?"light":"dark")});
+  log();
+</script>
